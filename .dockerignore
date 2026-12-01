@@ -1,0 +1,23 @@
+# Exclude git, caches, secrets, and large local datasets from Docker build context
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+.streamlit/secrets.toml
+part_3.csv
+part_*.csv
+*.csv
+!sample_telecom_data.csv
+*.parquet
+*.zip
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

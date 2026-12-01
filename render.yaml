@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: quantum-sim-box-detector
+    runtime: python
+    # Standard plan (2 GB RAM) provides comfortable headroom for PennyLane default.qubit statevector + Streamlit + scikit-learn
+    plan: standard
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: MPLBACKEND
+        value: Agg
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
