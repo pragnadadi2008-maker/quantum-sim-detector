@@ -1189,7 +1189,6 @@ else:
                     margin=dict(l=20, r=20, b=20, t=40)
                 )
                 st.plotly_chart(fig_hist, use_container_width=True)
-            else:
                 else:
     fig_h, ax_h = plt.subplots(figsize=(5.4, 3.6), dpi=300, facecolor="#0E1117")
     ax_h.set_facecolor("#161B22")
