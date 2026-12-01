@@ -1214,15 +1214,15 @@ else:
 st.pyplot(fig_h)
 
         # Compute Statistical ROC and Youden's J-Statistic using np.trapezoid
-        if 'distinct_cell_towers' in full_results_df.columns and 'calls_per_day' in full_results_df.columns:
+          if 'distinct_cell_towers' in full_results_df.columns and 'calls_per_day' in full_results_df.columns:
             reference_labels = (
                 (full_results_df['distinct_cell_towers'] <= 2) & 
                 (full_results_df['calls_per_day'] > 150)
             ).astype(int).values
-        else:
+          else:
             reference_labels = (full_results_df['PC1'] > np.median(full_results_df['PC1'])).astype(int).values
 
-        if np.sum(reference_labels == 1) == 0 or np.sum(reference_labels == 0) == 0:
+          if np.sum(reference_labels == 1) == 0 or np.sum(reference_labels == 0) == 0:
             reference_labels = (full_results_df['risk_score'] >= np.median(full_results_df['risk_score'])).astype(int).values
 
         th_eval = np.linspace(0.02, 0.98, 80)
