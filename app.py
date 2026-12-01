@@ -1210,8 +1210,8 @@ else:
                 for spine in ax_h.spines.values():
                    spine.set_color("white")
                 ax_h.legend(facecolor="#161B22", edgecolor="white", labelcolor="white", fontsize=7)
-    
-     st.pyplot(fig_h)
+                
+st.pyplot(fig_h)
 
         # Compute Statistical ROC and Youden's J-Statistic using np.trapezoid
         if 'distinct_cell_towers' in full_results_df.columns and 'calls_per_day' in full_results_df.columns:
