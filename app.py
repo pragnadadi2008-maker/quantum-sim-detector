@@ -1190,22 +1190,29 @@ else:
                 )
                 st.plotly_chart(fig_hist, use_container_width=True)
             else:
-                fig_h, ax_h = plt.subplots(figsize=(5.4, 3.6), dpi=300, facecolor="#080915")
-                ax_h.set_facecolor("#121426")
-                is_fraud_sub = processed_df['classification'] == "HIGH-RISK SIM ABUSE"
-                ax_h.hist(processed_df.loc[~is_fraud_sub, 'risk_score'], bins=20, color='#8B5CF6', alpha=0.75, label='Normal')
-                ax_h.hist(processed_df.loc[is_fraud_sub, 'risk_score'], bins=20, color='#F43F5E', alpha=0.85, label='Abuse')
-                ax_h.axvline(fraud_threshold, color="#FB7185", linestyle="--", linewidth=1.5, label=f"Cutoff ({fraud_threshold:.2f})")
-                ax_h.set_xlabel("Risk Score", color='#94A3B8', fontsize=8)
-                ax_h.set_ylabel("Subscriber Count", color='#94A3B8', fontsize=8)
-                ax_h.set_title("Live Risk Score Distribution", color='#F1F5F9', fontsize=9.5, weight='bold', pad=6)
-                ax_h.tick_params(colors='#94A3B8', labelsize=7.5)
-                for sp in ax_h.spines.values():
-                    sp.set_color("#3B2D6B")
-                ax_h.grid(color="#1E1B4B", linestyle=":", linewidth=0.8)
-                ax_h.legend(loc="upper right", facecolor="#121426", edgecolor="#3B2D6B", labelcolor="#F1F5F9", fontsize=7.2)
-                plt.tight_layout()
-                st.pyplot(fig_h, use_container_width=True)
+                else:
+    fig_h, ax_h = plt.subplots(figsize=(5.4, 3.6), dpi=300, facecolor="#0E1117")
+    ax_h.set_facecolor("#161B22")
+    
+    # Plot histograms with clear colors
+    ax_h.hist(processed_df[processed_df['classification'] != "HIGH-RISK SIM ABUSE"]['risk_score'], bins=20, color="#1F77B4", alpha=0.7, label="NORMAL SUBSCRIBER")
+    ax_h.hist(processed_df[processed_df['classification'] == "HIGH-RISK SIM ABUSE"]['risk_score'], bins=20, color="#FF4B4B", alpha=0.7, label="HIGH-RISK SIM ABUSE")
+    
+    # Vertical cutoff line
+    ax_h.axvline(fraud_threshold, color="#FAFAFA", linestyle="--", linewidth=1.5, label=f"Cutoff = {fraud_threshold}")
+    
+    # Axis labels and title with crisp white color
+    ax_h.set_xlabel("risk_score", color="white", fontsize=8)
+    ax_h.set_ylabel("count", color="white", fontsize=8)
+    ax_h.set_title("Live Risk Score Distribution", color="white", fontsize=9)
+    
+    # Tick colors, spines, and legend
+    ax_h.tick_params(colors="white", labelsize=7.5)
+    for spine in ax_h.spines.values():
+        spine.set_color("white")
+    ax_h.legend(facecolor="#161B22", edgecolor="white", labelcolor="white", fontsize=7)
+    
+    st.pyplot(fig_h)
 
         # Compute Statistical ROC and Youden's J-Statistic using np.trapezoid
         if 'distinct_cell_towers' in full_results_df.columns and 'calls_per_day' in full_results_df.columns:
