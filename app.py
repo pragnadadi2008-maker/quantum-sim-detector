@@ -1189,25 +1189,25 @@ else:
                     margin=dict(l=20, r=20, b=20, t=40)
                 )
                 st.plotly_chart(fig_hist, use_container_width=True)
-                else:
-    fig_h, ax_h = plt.subplots(figsize=(5.4, 3.6), dpi=300, facecolor="#0E1117")
-    ax_h.set_facecolor("#161B22")
+            else:
+                fig_h, ax_h = plt.subplots(figsize=(5.4, 3.6), dpi=300, facecolor="#0E1117")
+                ax_h.set_facecolor("#161B22")
     
     # Plot histograms with clear colors
-    ax_h.hist(processed_df[processed_df['classification'] != "HIGH-RISK SIM ABUSE"]['risk_score'], bins=20, color="#1F77B4", alpha=0.7, label="NORMAL SUBSCRIBER")
-    ax_h.hist(processed_df[processed_df['classification'] == "HIGH-RISK SIM ABUSE"]['risk_score'], bins=20, color="#FF4B4B", alpha=0.7, label="HIGH-RISK SIM ABUSE")
+                ax_h.hist(processed_df[processed_df['classification'] != "HIGH-RISK SIM ABUSE"]['risk_score'], bins=20, color="#1F77B4", alpha=0.7, label="NORMAL SUBSCRIBER")
+                ax_h.hist(processed_df[processed_df['classification'] == "HIGH-RISK SIM ABUSE"]['risk_score'], bins=20, color="#FF4B4B", alpha=0.7, label="HIGH-RISK SIM ABUSE")
     
     # Vertical cutoff line
-    ax_h.axvline(fraud_threshold, color="#FAFAFA", linestyle="--", linewidth=1.5, label=f"Cutoff = {fraud_threshold}")
+                ax_h.axvline(fraud_threshold, color="#FAFAFA", linestyle="--", linewidth=1.5, label=f"Cutoff = {fraud_threshold}")
     
     # Axis labels and title with crisp white color
-    ax_h.set_xlabel("risk_score", color="white", fontsize=8)
-    ax_h.set_ylabel("count", color="white", fontsize=8)
-    ax_h.set_title("Live Risk Score Distribution", color="white", fontsize=9)
+                ax_h.set_xlabel("risk_score", color="white", fontsize=8)
+                ax_h.set_ylabel("count", color="white", fontsize=8)
+                ax_h.set_title("Live Risk Score Distribution", color="white", fontsize=9)
     
     # Tick colors, spines, and legend
-    ax_h.tick_params(colors="white", labelsize=7.5)
-    for spine in ax_h.spines.values():
+                ax_h.tick_params(colors="white", labelsize=7.5)
+   for spine in ax_h.spines.values():
         spine.set_color("white")
     ax_h.legend(facecolor="#161B22", edgecolor="white", labelcolor="white", fontsize=7)
     
